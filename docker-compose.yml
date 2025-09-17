@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./web
+    container_name: lab_web
+    ports:
+      - "8080:80"   # open http://localhost:8080 to see nginx default page
+    depends_on:
+      - database
+      - cache
+
+  database:
+    build: ./database
+    container_name: lab_db
+    expose:
+      - "5432"      # internal to compose network
+
+  cache:
+    build: ./cache
+    container_name: lab_cache
+    expose:
+      - "6379"      # internal to compose network
