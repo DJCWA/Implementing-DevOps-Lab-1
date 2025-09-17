@@ -5,7 +5,7 @@ services:
     build: ./web
     container_name: lab_web
     ports:
-      - "8080:80"   # open http://localhost:8080 to see nginx default page
+      - "50080:80"   # open http://localhost:8080 to see nginx default page
     depends_on:
       - database
       - cache
